@@ -10,6 +10,7 @@ import clientInvoiceRoutes from './src/routes/clientInvoiceRoutes';
 import clientDeliveryRoutes from './src/routes/clientDeliveryRoutes';
 import clientEventRoutes from './src/routes/clientEventRoutes';
 import clientWorksRoutes from './src/routes/clientWorksRoutes';
+import clientComplaintRoutes from './src/routes/clientComplaintRoutes';
 
 dotenv.config();
 
@@ -71,6 +72,9 @@ app.use('/api/events', clientEventRoutes);
 
 // Client Works Routes
 app.use('/api/works', clientWorksRoutes);
+
+// Client Complaint Routes
+app.use('/api/complaints', clientComplaintRoutes);
 
 // 404 handler
 app.use((req, res) => {

@@ -54,6 +54,7 @@ export class ClientAuthController {
             include: { employee: true }
           },
           clientDeliveries: true
+          }
         }
       });
 

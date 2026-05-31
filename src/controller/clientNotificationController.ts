@@ -18,6 +18,7 @@ export const getClientNotifications = async (req: Request, res: Response) => {
                 leadEmployee: true,
                 invoices: true,
                 quotationLeads: true,
+                clientComplaints: true,
             }
         });
 
@@ -98,6 +99,31 @@ export const getClientNotifications = async (req: Request, res: Response) => {
                         title: `Event Completed: ${e.eventName}`,
                         detail: `The shoot for ${e.eventName} has been successfully completed.`,
                         created_at: new Date().toISOString(),
+                        is_read: false
+                    });
+                }
+            });
+        }
+
+        // 6. Complaints
+        if (lead.clientComplaints && lead.clientComplaints.length > 0) {
+            lead.clientComplaints.forEach((c: any) => {
+                notifications.push({
+                    id: leadId * 40000 + c.id,
+                    type: 'client',
+                    title: `Complaint Submitted: ${c.subject || 'No Subject'}`,
+                    detail: `Your complaint has been submitted and is currently ${c.status}.`,
+                    created_at: c.createdAt ? new Date(c.createdAt).toISOString() : new Date().toISOString(),
+                    is_read: false
+                });
+
+                if (c.status === 'Resolved') {
+                    notifications.push({
+                        id: leadId * 50000 + c.id,
+                        type: 'client',
+                        title: `Complaint Resolved: ${c.subject || 'No Subject'}`,
+                        detail: `Your complaint has been marked as resolved by ${c.resolvedBy || 'Support'}.`,
+                        created_at: c.resolvedAt ? new Date(c.resolvedAt).toISOString() : new Date().toISOString(),
                         is_read: false
                     });
                 }
