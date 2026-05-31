@@ -52,6 +52,8 @@ export class ClientAuthController {
           events: true,
           leadEmployee: {
             include: { employee: true }
+          },
+          clientDeliveries: true
           }
         }
       });
